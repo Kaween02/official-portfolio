@@ -1,0 +1,429 @@
+:root {
+  --ink: #14120f;
+  --muted: #5c5850;
+  --faint: #8b867d;
+  --line: #ddd8cf;
+  --accent: #ff3e00;
+  --paper: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  margin: 0;
+  background: #e9e6e1;
+  color: var(--ink);
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 8.7pt;
+  line-height: 1.42;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 10.5mm 14mm 8mm;
+  margin: 0 auto;
+  background: var(--paper);
+}
+
+.page + .page {
+  margin-top: 10mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .page,
+  .page + .page {
+    margin: 0;
+    box-shadow: none;
+    page-break-after: always;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+}
+
+@media screen {
+  .page {
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.16);
+  }
+}
+
+/* ---------- header ---------- */
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8mm;
+  padding-bottom: 4.5mm;
+  border-bottom: 1.6pt solid var(--ink);
+}
+
+.eyebrow {
+  margin: 0 0 2.5mm;
+  font-size: 6.8pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.head h1 {
+  margin: 0;
+  font-family: "Space Grotesk", "Inter", Helvetica, Arial, sans-serif;
+  font-size: 25pt;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.head .role {
+  margin: 2.2mm 0 2.8mm;
+  font-size: 9pt;
+  color: var(--muted);
+  max-width: 118mm;
+}
+
+.head__photo {
+  flex: 0 0 auto;
+  width: 27mm;
+  height: 27mm;
+  overflow: hidden;
+  border-radius: 1mm;
+  background: #0d0c0b;
+}
+
+.head__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.contact {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 5mm;
+  margin: 0;
+  padding: 0;
+  font-size: 8.4pt;
+  color: var(--muted);
+}
+
+.contact a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 0.5pt solid var(--line);
+}
+
+.contact + .contact {
+  margin-top: 1mm;
+}
+
+/* ---------- sections ---------- */
+
+.sec {
+  display: grid;
+  grid-template-columns: 30mm 1fr;
+  gap: 6mm;
+  padding: 3.4mm 0 0;
+}
+
+.sec__label {
+  display: flex;
+  gap: 2.2mm;
+  align-items: baseline;
+}
+
+.num {
+  font-size: 6.6pt;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.sec h2 {
+  margin: 0;
+  font-family: "Space Grotesk", "Inter", Helvetica, Arial, sans-serif;
+  font-size: 8pt;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.sec__body > *:first-child {
+  margin-top: 0;
+}
+
+.sec__body > *:last-child {
+  margin-bottom: 0;
+}
+
+p {
+  margin: 0 0 2.4mm;
+}
+
+.lede {
+  font-size: 9.3pt;
+  line-height: 1.5;
+}
+
+/* ---------- entries ---------- */
+
+.item {
+  padding-bottom: 2.6mm;
+  margin-bottom: 2.6mm;
+  border-bottom: 0.5pt solid var(--line);
+  break-inside: avoid;
+}
+
+.item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.item__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4mm;
+}
+
+.item h3 {
+  margin: 0;
+  font-family: "Space Grotesk", "Inter", Helvetica, Arial, sans-serif;
+  font-size: 10pt;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.item h3 span {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 9.2pt;
+}
+
+.item__meta {
+  flex: 0 0 auto;
+  font-size: 7.4pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.tech {
+  margin: 0.6mm 0 1.2mm;
+  font-size: 7.6pt;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+
+.item p {
+  margin-bottom: 1.4mm;
+}
+
+.item ul,
+ul.dash {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item li,
+ul.dash li {
+  position: relative;
+  padding-left: 4mm;
+  margin-bottom: 0.6mm;
+  break-inside: avoid;
+}
+
+.item li::before,
+ul.dash li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2.1mm;
+  width: 2.6mm;
+  height: 0.6pt;
+  background: var(--faint);
+}
+
+.item li:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- key/value rows ---------- */
+
+.kv {
+  display: grid;
+  grid-template-columns: 27mm 1fr;
+  gap: 1mm 3mm;
+  margin: 0;
+}
+
+.kv dt {
+  font-size: 7.4pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+  padding-top: 0.5mm;
+}
+
+.kv dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.kv + .kv {
+  margin-top: 0;
+}
+
+/* ---------- education ---------- */
+
+.edu {
+  break-inside: avoid;
+}
+
+.edu__degree {
+  margin: 0;
+  font-family: "Space Grotesk", "Inter", Helvetica, Arial, sans-serif;
+  font-size: 11pt;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.edu__where {
+  margin: 0.8mm 0 2mm;
+  font-size: 8.8pt;
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2mm 1.6mm;
+  margin: 2mm 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.5mm 2mm 0.7mm;
+  border: 0.5pt solid var(--line);
+  border-radius: 0.6mm;
+  font-size: 7.6pt;
+  color: var(--muted);
+}
+
+/* ---------- footer note ---------- */
+
+.foot {
+  margin-top: 5mm;
+  padding-top: 2.5mm;
+  border-top: 0.5pt solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+  font-size: 7.2pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* ---------- compact variant (resume) ---------- */
+
+.compact {
+  font-size: 8.9pt;
+  line-height: 1.42;
+}
+
+.compact .sec {
+  padding-top: 3.2mm;
+}
+
+.compact .head {
+  padding-bottom: 3.6mm;
+}
+
+.compact .head h1 {
+  font-size: 21pt;
+}
+
+.compact .head .role {
+  margin-bottom: 2mm;
+  font-size: 8.6pt;
+}
+
+.compact .head__photo {
+  width: 24mm;
+  height: 24mm;
+}
+
+.compact .lede {
+  font-size: 9pt;
+}
+
+.compact .kv {
+  grid-template-columns: 24mm 1fr;
+}
+
+.compact .item {
+  padding-bottom: 2mm;
+  margin-bottom: 2mm;
+}
+
+.compact .item h3 {
+  font-size: 9.6pt;
+}
+
+.compact .tags li {
+  font-size: 7.4pt;
+}
+
+/* ---------- screen-only toolbar ---------- */
+
+.bar {
+  max-width: 210mm;
+  margin: 14px auto 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+  color: #6b665f;
+  padding: 0 4px;
+}
+
+.bar a {
+  color: #14120f;
+}
+
+@media print {
+  .bar {
+    display: none;
+  }
+}
+
+strong {
+  font-weight: 600;
+}
