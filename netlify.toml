@@ -1,0 +1,16 @@
+# Netlify configuration - static export deployment.
+#
+# `next build` with `output: "export"` in next.config.ts writes plain
+# HTML/CSS/JS to ./out, so Netlify only has to serve static files.
+# NETLIFY_NEXT_PLUGIN_SKIP disables the Next.js runtime adapter entirely,
+# which is what was failing before.
+# Node 22 LTS: Netlify's build image supports Node 24 for builds but its
+# function runtime does not, so 22 keeps things consistent.
+
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
