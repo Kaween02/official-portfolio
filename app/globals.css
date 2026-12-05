@@ -1680,6 +1680,14 @@ body.is-locked {
   border-color: rgba(255, 62, 0, 0.65);
   background: rgba(255, 62, 0, 0.06);
 }
+/* Hide the native pointer so only the dot + ring are visible.
+   The class is added by components/cursor.tsx only when the custom
+   cursor runs (fine pointer, motion allowed), so touch and
+   reduced-motion users keep their normal cursor. */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
 @media (max-width: 1024px), (pointer: coarse) {
   .cursor-dot,
   .cursor-ring {
